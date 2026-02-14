@@ -1,0 +1,46 @@
+<div class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+    <div class="sticky top-0 bg-white border-b border-slate-100 px-8 py-6 rounded-t-3xl flex justify-between items-center">
+      <h1 class="text-2xl font-bold">New Product</h1>
+      <%= link_to admin_products_path, class: "text-slate-400 hover:text-slate-600" do %>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      <% end %>
+    </div>
+
+    <div class="p-8">
+      <%= form_with model: [:admin, @product], class: "space-y-6" do |f| %>
+        <div>
+          <%= f.label :name, class: "block text-sm font-bold text-slate-600 mb-2" %>
+          <%= f.text_field :name, class: "w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+        </div>
+
+        <div>
+          <%= f.label :description, class: "block text-sm font-bold text-slate-600 mb-2" %>
+          <%= f.text_area :description, rows: 4, class: "w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+        </div>
+
+        <div>
+          <%= f.label :price, class: "block text-sm font-bold text-slate-600 mb-2" %>
+          <%= f.number_field :price, step: 0.01, class: "w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+        </div>
+
+        <div>
+          <%= f.label :stock_quantity, class: "block text-sm font-bold text-slate-600 mb-2" %>
+          <%= f.number_field :stock_quantity, class: "w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+        </div>
+
+        <div>
+          <%= f.label :images, class: "block text-sm font-bold text-slate-600 mb-2" %>
+          <%= f.file_field :images, multiple: true, class: "w-full" %>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+          <%= f.submit "Create Product", class: "flex-1 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 cursor-pointer font-bold" %>
+          <%= link_to "Cancel", admin_products_path, class: "px-6 py-3 bg-slate-200 text-slate-700 rounded-xl hover:bg-slate-300 font-bold" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="space-y-10" data-controller="storefront-controls">
+  
+  <!-- Right-Aligned Controls Row -->
+  <div class="flex items-center justify-end gap-3 w-full min-h-[50px]">
+    
+    <!-- 1. FILTER SECTION (Expands to the left) -->
+    <div class="flex flex-row-reverse items-center gap-2">
+
+      <!-- The Filter Button -->
+      <button data-action="click->storefront-controls#toggleFilter" 
+              class="bg-black dark:bg-white text-white dark:text-black px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest hover:scale-105 transition active:scale-95 shadow-lg">
+        Filter
+      </button>
+
+      <!-- Dynamic Categories (Appears to the left of Filter) -->
+      <div data-storefront-controls-target="filterMenu" 
+           class="hidden flex items-center gap-2 bg-slate-100 dark:bg-slate-900 rounded-2xl p-1 animate-in slide-in-from-right-4 duration-300">
+         <%= link_to "All", root_path, class: "px-4 py-2 text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-indigo-500" %>
+         <% @categories.each do |category| %>
+           <%= link_to category.upcase, root_path(category: category), 
+               class: "px-4 py-2 bg-white dark:bg-slate-800 rounded-xl text-[9px] font-black shadow-sm dark:text-white uppercase tracking-widest hover:bg-slate-50 transition whitespace-nowrap" %>
+         <% end %>
+      </div>
+    </div>
+
+    <!-- 2. SEARCH SECTION (Expands to the left) -->
+    <div class="flex flex-row-reverse items-center gap-2">
+      <!-- Search Icon (Hides when search box is open) -->
+      <button data-action="click->storefront-controls#toggleSearch" 
+              data-storefront-controls-target="searchIcon"
+              class="p-2.5 bg-slate-100 dark:bg-slate-900 text-slate-500 hover:text-indigo-500 rounded-xl transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </button>
+
+      <!-- Search Box (Appears to the left of icon) -->
+      <div data-storefront-controls-target="searchForm" 
+           class="hidden relative animate-in slide-in-from-right-4 duration-300">
+        <%= form_with url: root_path, method: :get, class: "flex items-center" do |f| %>
+          <button type="button" data-action="click->storefront-controls#toggleSearch" class="absolute left-4 text-slate-400 hover:text-red-500">✕</button>
+          <%= f.text_field :query, 
+              value: params[:query],
+              placeholder: "Search items...", 
+              class: "w-64 pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl text-[10px] font-black uppercase tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none transition-all",
+              oninput: "this.form.requestSubmit()" %>
+        <% end %>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BENTO GRID (Welcome Banner) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 pt-4">
+    <div class="sm:col-span-2 bg-[#002b4e] dark:bg-sky-950/40 rounded-[3rem] p-10 md:p-14 flex flex-col justify-center relative overflow-hidden min-h-[350px] group border border-white/10 shadow-2xl">
+      <div class="relative z-10 max-w-lg">
+        <h3 class="text-3xl sm:text-4xl md:text-5xl font-black text-white dark:text-sky-100 tracking-tighter uppercase leading-[0.9] break-words">
+          <%= @welcome_message %>
+        </h3>
+        <p class="mt-8 text-sky-400 dark:text-sky-300 font-black uppercase tracking-[0.2em] text-[10px] italic">
+          <%= @exclusive_offer %>
+        </p>
+      </div>
+      <div class="absolute -right-12 -bottom-12 text-[15rem] opacity-5 rotate-12 group-hover:rotate-0 transition-transform duration-1000 text-white">⚡</div>
+    </div>
+
+    <!-- Product Grid Loop -->
+    <% @products.each do |product| %>
+      <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] p-4 flex flex-col group transition-all duration-500 hover:-translate-y-2 border border-transparent hover:border-slate-50 dark:hover:border-slate-800">
+        <div class="aspect-[4/5] bg-slate-50 dark:bg-slate-950 rounded-[2rem] overflow-hidden mb-5 relative">
+          <% if product.images.attached? %>
+            <%= image_tag product.images.first, class: "w-full h-full object-cover transition duration-700 group-hover:scale-110" %>
+          <% end %>
+          <button class="absolute top-4 right-4 w-10 h-10 bg-white/90 dark:bg-slate-800/90 backdrop-blur shadow-md rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110">❤️</button>
+        </div>
+        
+        <div class="px-2 pb-2">
+          <div class="flex justify-between items-start gap-4">
+            <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm leading-tight truncate"><%= product.name %></h4>
+            <span class="text-[9px] font-black uppercase text-slate-300 tracking-widest"><%= product.category %></span>
+          </div>
+          
+          <div class="flex justify-between items-center mt-5">
+             <span class="font-black text-xl dark:text-white">Ksh <%= number_with_delimiter(product.price) %></span>
+             
+             <% if user_signed_in? %>
+              <button class="bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition">Add</button>
+            <% else %>
+              <%= link_to "Add", new_user_session_path, class: "bg-slate-100 dark:bg-slate-800 text-slate-400 px-5 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest hover:bg-black hover:text-white transition" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

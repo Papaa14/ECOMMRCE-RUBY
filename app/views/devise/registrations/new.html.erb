@@ -1,0 +1,83 @@
+<!-- Outer Container: Dull Background -->
+<div class="min-h-screen w-full flex items-center justify-center bg-slate-200 p-6 font-sans">
+  
+  <!-- The Sign Up Card: Matching Login Style -->
+  <div class="w-full max-w-[440px] bg-white rounded-[2.5rem] shadow-md border-b-4 border-slate-300/50 overflow-hidden">
+    
+    <div class="p-8 md:p-12">
+      <!-- Header Section -->
+      <div class="flex flex-col items-center mb-8 text-center">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="bg-[#0f172a] p-2.5 rounded-xl">
+            <div class="w-5 h-5 border-2 border-white rounded-md"></div>
+          </div>
+          <span class="font-black text-xl tracking-tighter text-[#0f172a] uppercase">Fafa Collection</span>
+        </div>
+        
+        <h2 class="text-2xl font-black text-slate-800 tracking-tight">Create Account</h2>
+        <p class="text-slate-400 mt-1 text-xs font-semibold uppercase tracking-wider">Join the admin team</p>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+        
+        <!-- Devise Error Messages Styled -->
+        <% if resource.errors.any? %>
+          <div class="bg-red-50 border border-red-100 text-red-600 text-xs p-4 rounded-2xl font-bold">
+            <%= render "devise/shared/error_messages", resource: resource %>
+          </div>
+        <% end %>
+
+        <!-- Email -->
+        <div>
+          <%= f.label :email, class: "block text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+              placeholder: "yourname@fafa.com",
+              class: "w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-2 focus:ring-[#0f172a]/10 focus:border-[#0f172a] text-sm text-slate-700 placeholder:text-slate-300 transition-all outline-none" %>
+        </div>
+
+           <!-- Username -->
+          <div>
+            <%= f.label :username, class: "block text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1" %>
+            <%= f.text_field :username, autofocus: true, autocomplete: "username", 
+                class: "w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-2 focus:ring-[#0f172a]/10 focus:border-[#0f172a] text-sm text-slate-700 transition-all outline-none" %>
+          </div>
+
+        <!-- Password -->
+        <div>
+          <div class="flex justify-between items-end mb-2 ml-1">
+            <%= f.label :password, class: "block text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]" %>
+            <% if @minimum_password_length %>
+              <span class="text-[9px] text-slate-300 font-bold uppercase tracking-tighter">(<%= @minimum_password_length %> chars min)</span>
+            <% end %>
+          </div>
+          <%= f.password_field :password, autocomplete: "new-password", 
+              placeholder: "••••••••",
+              class: "w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-2 focus:ring-[#0f172a]/10 focus:border-[#0f172a] text-sm text-slate-700 placeholder:text-slate-300 transition-all outline-none" %>
+        </div>
+
+        <!-- Password Confirmation -->
+        <div>
+          <%= f.label :password_confirmation, class: "block text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mb-2 ml-1" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+              placeholder: "••••••••",
+              class: "w-full px-5 py-4 bg-slate-50 border border-slate-100 rounded-2xl focus:bg-white focus:ring-2 focus:ring-[#0f172a]/10 focus:border-[#0f172a] text-sm text-slate-700 placeholder:text-slate-300 transition-all outline-none" %>
+        </div>
+
+        <!-- Button -->
+        <div class="pt-2">
+          <%= f.submit "Register Account", 
+              class: "w-full py-4 bg-[#0f172a] hover:bg-black text-white text-sm font-bold rounded-2xl shadow-lg transition-all cursor-pointer active:scale-95" %>
+        </div>
+      <% end %>
+
+      <!-- Footer Links -->
+      <div class="mt-8 pt-6 border-t border-slate-50 flex flex-col gap-3 text-center">
+         <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Already have an account?</p>
+         <div class="flex flex-col gap-2 font-bold text-xs text-[#0f172a]">
+           <%= render "devise/shared/links" %>
+         </div>
+      </div>
+    </div>
+
+  </div>
+</div>

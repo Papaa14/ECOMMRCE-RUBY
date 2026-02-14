@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>FAFA Admin</title>
+    <%= csrf_meta_tags %> <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-slate-100 flex h-screen font-sans">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#0f172a] text-slate-400 flex flex-col p-6 m-4 rounded-3xl">
+      <div class="flex items-center gap-3 text-white mb-10 px-2">
+        <div class="bg-white p-1 rounded-lg"><div class="w-6 h-6 bg-black rounded-sm"></div></div>
+        <span class="font-bold text-xl tracking-tight">FAFA COLLECTION</span>
+      </div>
+
+     <nav class="flex-1 space-y-2">
+  <!-- Dashboard Link -->
+  <% dashboard_active = controller_name == 'dashboard' ? "bg-slate-800 text-white" : "text-slate-400 hover:bg-slate-800" %>
+  <%= link_to admin_dashboard_path, class: "flex items-center gap-3 p-3 rounded-xl transition #{dashboard_active}" do %>
+    <span>Dashboard</span>
+  <% end %>
+
+  <!-- Products Link -->
+  <% products_active = controller_name == 'products' ? "bg-slate-800 text-white" : "text-slate-400 hover:bg-slate-800" %>
+  <%= link_to admin_products_path, class: "flex items-center gap-3 p-3 rounded-xl transition #{products_active}" do %>
+    <span>Products</span>
+  <% end %>
+
+  <!-- Orders Link -->
+  <% orders_active = controller_name == 'orders' ? "bg-slate-800 text-white" : "text-slate-400 hover:bg-slate-800" %>
+  <%= link_to admin_orders_path, class: "flex items-center gap-3 p-3 rounded-xl transition #{orders_active}" do %>
+    <span>Orders</span>
+  <% end %>        
+</nav>
+
+      <div class="mt-auto pt-6 border-t border-slate-800">
+        <%= link_to root_path, class: "flex items-center gap-3 p-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700 mb-4" do %>
+          <span>View User Portal</span>
+        <% end %>
+         <!-- NEW: Logout Button -->
+  <%= button_to destroy_user_session_path, method: :delete, data: { turbo: false }, class: "w-full flex items-center justify-center gap-3 p-3 rounded-xl bg-red-500/10 text-red-500 font-bold text-xs hover:bg-red-500 hover:text-white transition group" do %>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+    </svg>
+    <span>Sign Out</span>
+  <% end %>
+        <div class="flex items-center gap-3 px-3 mt-4">
+  <!-- Use our new dynamic_avatar method here -->
+  <img src="<%= current_user.dynamic_avatar %>" 
+       class="w-10 h-10 rounded-full bg-slate-700 object-cover border-2 border-slate-800 shadow-sm" 
+       alt="User Avatar">
+  
+  <div class="overflow-hidden">
+    <p class="text-sm text-white font-bold truncate">
+      <%= current_user.username.presence || "User" %>
+    </p>
+    <%= link_to "Edit Profile", edit_user_registration_path, class: "text-[10px] text-slate-500 hover:text-white font-bold uppercase tracking-tighter transition" %>
+  </div>
+</div>
+      </div>
+      
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
